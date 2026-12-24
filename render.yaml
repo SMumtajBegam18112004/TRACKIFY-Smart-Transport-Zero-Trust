@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: trackify-phase3
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: TRACKIFY_JWT_SECRET
+        generateValue: true

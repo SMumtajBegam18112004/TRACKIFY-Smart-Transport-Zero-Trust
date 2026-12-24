@@ -1,0 +1,17 @@
+:root{font-family:Inter,system-ui,sans-serif;color:#ffe9df;background:#060914}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#ffe9df;background:#060914;overflow-x:hidden}.attack-bg-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-3;filter:saturate(.9) contrast(1.08) brightness(.5) hue-rotate(8deg);opacity:.72}.attack-bg-overlay{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(20,7,49,.78),rgba(94,24,112,.54)),radial-gradient(circle at 72% 18%,rgba(171,93,211,.34),transparent 38%),radial-gradient(circle at 12% 78%,rgba(101,36,136,.28),transparent 42%),rgba(17,5,33,.24);pointer-events:none}main{width:min(1120px,calc(100% - 32px));margin:auto;padding:44px 0}header p{margin:0;color:#ffad91;font-size:11px;font-weight:800;letter-spacing:2px}h1{margin:8px 0 28px;font-size:42px;letter-spacing:.04em;color:#fff4ef;text-shadow:0 2px 20px rgba(33,4,49,.45)}nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}nav button,section button{border:1px solid rgba(255,173,145,.42);border-radius:8px;background:rgba(51,13,54,.72);color:#ffe9df;padding:11px 15px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}nav button.active,section button:hover{background:rgba(127,55,112,.92);color:#fff}.panel,aside{border:1px solid rgba(255,199,181,.28);border-radius:14px;background:rgba(30,10,44,.68);backdrop-filter:blur(15px);box-shadow:0 22px 70px rgba(0,0,0,.3)}.panel{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:22px}.panel.active{display:grid}.panel h2{grid-column:1/-1;margin:0 0 5px;color:#fff1eb}.panel label{display:grid;gap:7px;color:#ffc4b0;font-size:12px;font-weight:700}.panel input{width:100%;min-width:0;border:1px solid rgba(255,193,174,.28);border-radius:8px;background:rgba(8,15,31,.78);color:#fff;padding:11px}.panel button{grid-column:1/-1;margin-top:5px;background:rgba(116,30,82,.95)}aside{margin-top:14px;padding:19px}aside p{margin:0;color:#ffad91;font-size:11px;font-weight:800;letter-spacing:1.5px}pre{white-space:pre-wrap;word-break:break-word;min-height:130px;color:#fff5f1;line-height:1.55}@media(max-width:780px){main{width:min(100% - 20px,720px);padding:24px 0}h1{font-size:34px}.panel{grid-template-columns:1fr;padding:16px}.panel button{grid-column:1}.attack-bg-video{object-position:48% center}}@media(max-width:480px){nav{display:grid;grid-template-columns:1fr}nav button{width:100%}h1{font-size:29px}.panel,aside{border-radius:10px}}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(218,174,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(218,174,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 92%)}
+
+/* TRACKIFY Final 3.0 — reliable visible video background */
+html,body{min-height:100%;background:#080611;}
+body{position:relative;isolation:isolate;}
+.attack-bg-video{
+  z-index:0 !important;
+  opacity:.72 !important;
+  display:block;
+  background:#10091d;
+}
+.attack-bg-overlay{z-index:1 !important;}
+body::before{z-index:2 !important;}
+main{position:relative;z-index:3;}
+.attack-bg-video::-webkit-media-controls{display:none !important;}

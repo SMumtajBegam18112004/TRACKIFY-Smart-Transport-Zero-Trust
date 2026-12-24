@@ -1,0 +1,10 @@
+[
+  "tests/test_phase7.py::test_admin_login",
+  "tests/test_phase7.py::test_evaluation_suite_meets_latency_target",
+  "tests/test_phase7.py::test_health",
+  "tests/test_phase7.py::test_invalid_login_rejected",
+  "tests/test_phase7.py::test_lateral_movement_blocked",
+  "tests/test_phase7.py::test_real_ml_prediction",
+  "tests/test_phase7.py::test_replay_is_rejected",
+  "tests/test_phase7.py::test_valid_service_request_allowed"
+]
