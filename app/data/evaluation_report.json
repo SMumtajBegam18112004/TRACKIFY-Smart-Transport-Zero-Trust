@@ -1,0 +1,58 @@
+{
+  "phase": 7,
+  "project": "TRACKIFY",
+  "generated_at": "2026-08-02T09:23:41.344932+00:00",
+  "overall_pass": false,
+  "functional": {
+    "normal_requests": 120,
+    "allowed": 120,
+    "pass": true
+  },
+  "performance": {
+    "samples": 120,
+    "average_ms": 7.277,
+    "p50_ms": 4.54,
+    "p95_ms": 23.96,
+    "p99_ms": 42.946,
+    "max_ms": 48.811,
+    "target_ms": 15,
+    "pass": false
+  },
+  "zero_trust": {
+    "lateral_movement": {
+      "detected": 30,
+      "tested": 30,
+      "rate": 1.0
+    },
+    "replay": {
+      "detected": 20,
+      "tested": 20,
+      "rate": 1.0
+    },
+    "tampered_tokens": {
+      "detected": 20,
+      "tested": 20,
+      "rate": 1.0
+    }
+  },
+  "ml": {
+    "test_samples": 200,
+    "tp": 100,
+    "tn": 62,
+    "fp": 38,
+    "fn": 0,
+    "accuracy": 0.81,
+    "precision": 0.7246,
+    "recall": 1.0,
+    "f1": 0.8403,
+    "average_anomaly_score": 0.721,
+    "model": "Isolation Forest"
+  },
+  "evidence": {
+    "incident_id": "INC-20260802-0F510CC6",
+    "valid": true,
+    "hash_valid": true,
+    "signature_valid": true,
+    "encryption_valid": true
+  }
+}

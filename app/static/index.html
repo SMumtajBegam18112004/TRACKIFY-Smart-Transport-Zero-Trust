@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="TRACKIFY road logistics operations platform">
+  <title>TRACKIFY — Road Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Monoton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-theme="dark">
+  <section class="login-screen" id="loginScreen">
+    <div class="login-visual">
+      <img id="loginTruck" src="/static/assets/black-truck.png" alt="TRACKIFY road freight truck">
+      <div class="visual-shade"></div>
+      <div class="visual-copy">
+        <a class="brand" href="#"><span>TRACKI</span><b>FY</b></a>
+        <p>Road logistics, from booking to delivery.</p>
+      </div>
+    </div>
+    <form class="login-card" id="loginForm">
+      <div>
+        <p class="eyebrow">SECURE SMART ROAD LOGISTICS PLATFORM</p>
+        <h1>Sign in to TRACKIFY</h1>
+        <p class="muted">Use a demo role to access the working logistics system.</p>
+      </div>
+      <label>Email<input id="loginEmail" type="email" value="admin@trackify.in" required></label>
+      <label>Password<input id="loginPassword" type="password" value="admin123" required></label>
+      <button class="primary-button" type="submit">Sign in</button>
+      <div class="demo-users">
+        <button type="button" data-demo="customer">Customer</button>
+        <button type="button" data-demo="warehouse">Warehouse</button>
+        <button type="button" data-demo="fleet">Fleet</button>
+        <button type="button" data-demo="driver">Driver</button>
+        <button type="button" data-demo="admin">Admin</button>
+      </div>
+      <p class="login-message" id="loginMessage"></p>
+    </form>
+  </section>
+
+  <div class="app-shell hidden" id="appShell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard"><span>TRACKI</span><b>FY</b></a>
+      <nav class="topnav">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="track">Track Shipment</button>
+        <button data-view="booking">Book Shipment</button>
+        <button data-view="operations">Operations</button>
+      </nav>
+      <div class="top-actions">
+        <button class="theme-icon" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">☀</button>
+        <div class="user-menu"><strong id="userName">User</strong><span id="userRole">Role</span></div>
+        <button class="text-button" id="logoutButton" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <button class="side-link active" data-view="dashboard">Dashboard</button>
+      <button class="side-link" data-view="track">Tracking</button>
+      <button class="side-link" data-view="shipments">Shipments</button>
+      <button class="side-link" data-view="booking">Booking</button>
+      <button class="side-link" data-view="warehouse">Warehouse</button>
+      <button class="side-link" data-view="fleet">Fleet</button>
+      <button class="side-link" data-view="operations">Operations</button>
+      <button class="side-link" data-view="notifications">Notifications</button>
+      <div class="nav-group admin-only collapsed" id="zeroTrustGroup">
+        <button class="side-link nav-group-toggle" id="zeroTrustToggle" type="button" aria-expanded="false"><span>Zero Trust</span><i class="alert-dot hidden" id="zeroTrustAlert" aria-label="New security incident"></i></button>
+        <div class="nav-submenu" id="zeroTrustMenu">
+          <button class="side-link sub-link" data-view="security">Control Plane</button>
+          <button class="side-link sub-link" data-view="ai">AI Threat Detection</button>
+          <button class="side-link sub-link" data-view="incidents">Incident Detection and Response</button>
+          <button class="side-link sub-link" data-view="soc">Security Operations Center</button>
+        </div>
+      </div>
+      <button class="side-link" data-view="settings">Settings</button>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <img id="heroTruck" src="/static/assets/black-truck.png" alt="TRACKIFY truck">
+          <div class="hero-overlay"></div>
+          <div class="hero-copy">
+            <p class="eyebrow">ROAD OPERATIONS CONTROL</p>
+            <h1>Move freight with complete visibility.</h1>
+            <button class="primary-button" type="button" data-view="track">Track a shipment</button>
+          </div>
+        </div>
+        <div class="metric-grid" id="metricGrid"></div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">RECENT CONSIGNMENTS</p><h2>Latest shipments</h2></div><button class="text-button" data-view="shipments">View all</button></div>
+            <div class="table-wrap"><table><thead><tr><th>Tracking</th><th>Route</th><th>Status</th><th>Driver</th></tr></thead><tbody id="recentShipmentRows"></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-track">
+        <header class="page-heading"><p class="eyebrow">LIVE TRACKING</p><h1>Track a road shipment</h1></header>
+        <form class="search-bar" id="trackForm"><input id="trackInput" value="TRK2026000001" placeholder="Enter tracking number" required><button class="primary-button" type="submit">Track</button></form>
+        <div id="trackingResult" class="tracking-result empty-state">Enter a valid tracking number to load shipment details and timeline.</div>
+      </section>
+
+      <section class="view" id="view-shipments">
+        <header class="page-heading"><p class="eyebrow">SHIPMENT REGISTER</p><h1>All road consignments</h1></header>
+        <div class="toolbar"><input id="shipmentSearch" placeholder="Search tracking, customer or city"><select id="statusFilter"><option value="">All statuses</option><option>Booked</option><option>Packed</option><option>Dispatched</option><option>In Transit</option><option>Reached Destination Hub</option><option>Out for Delivery</option><option>Delivered</option></select><button class="secondary-button" id="refreshShipments">Refresh</button></div>
+        <section class="panel table-wrap"><table><thead><tr><th>Tracking</th><th>Customer</th><th>Route</th><th>Goods</th><th>Status</th><th>Expected</th></tr></thead><tbody id="shipmentRows"></tbody></table></section>
+      </section>
+
+      <section class="view" id="view-booking">
+        <header class="page-heading"><p class="eyebrow">NEW CONSIGNMENT</p><h1>Book a road shipment</h1></header>
+        <form class="panel form-grid" id="bookingForm">
+          <label>Customer name<input name="customer_name" value="Kiran Rao" required></label>
+          <label>Company<input name="company" value="Kiran Trading Co."></label>
+          <label>Phone<input name="phone" value="9876543210" required></label>
+          <label>Email<input name="email" type="email" value="kiran.rao@example.com" required></label>
+          <label>Pickup city<input name="pickup_city" value="Chennai" required></label>
+          <label>Destination city<input name="destination_city" value="Bengaluru" required></label>
+          <label>Goods type<select name="goods_type"><option>Industrial Goods</option><option>Electronics</option><option>Textiles</option><option>FMCG</option><option>Auto Parts</option><option>Furniture</option></select></label>
+          <label>Service type<select name="service_type"><option>Road Express</option><option>Standard Road</option></select></label>
+          <label>Weight (kg)<input name="weight_kg" type="number" value="250" min="1" required></label>
+          <label>Packages<input name="packages" type="number" value="4" min="1" required></label>
+          <button class="primary-button full-span" type="submit">Create booking</button>
+        </form>
+        <div id="bookingResult"></div>
+      </section>
+
+      <section class="view" id="view-warehouse">
+        <header class="page-heading"><p class="eyebrow">WAREHOUSE CONTROL</p><h1>Pack and dispatch consignments</h1></header>
+        <section class="panel operation-form">
+          <label>Tracking number<input id="warehouseTracking" value="TRK2026000001"></label>
+          <label>Location<input id="warehouseLocation" value="Chennai Central Hub"></label>
+          <label>Status<select id="warehouseStatus"><option>Packed</option><option>Dispatched</option><option>Reached Destination Hub</option></select></label>
+          <button class="primary-button" id="warehouseUpdate">Update shipment</button>
+        </section>
+      </section>
+
+      <section class="view" id="view-fleet">
+        <header class="page-heading"><p class="eyebrow">FLEET MANAGEMENT</p><h1>Assign drivers and trucks</h1></header>
+        <section class="panel operation-form">
+          <label>Tracking number<input id="fleetTracking" value="TRK2026000001"></label>
+          <label>Driver<select id="driverSelect"></select></label>
+          <label>Vehicle<select id="vehicleSelect"></select></label>
+          <button class="primary-button" id="assignButton">Assign and dispatch</button>
+        </section>
+        <div class="dashboard-grid">
+          <section class="panel table-wrap"><p class="eyebrow">DRIVERS</p><table><thead><tr><th>Code</th><th>Name</th><th>Status</th><th>City</th></tr></thead><tbody id="driverRows"></tbody></table></section>
+          <section class="panel table-wrap"><p class="eyebrow">VEHICLES</p><table><thead><tr><th>Truck</th><th>Registration</th><th>Status</th><th>Capacity</th></tr></thead><tbody id="vehicleRows"></tbody></table></section>
+        </div>
+      </section>
+
+      <section class="view" id="view-operations">
+        <header class="page-heading"><p class="eyebrow">STATUS MANAGEMENT</p><h1>Road operations update</h1></header>
+        <section class="panel operation-form">
+          <label>Tracking number<input id="opsTracking" value="TRK2026000001"></label>
+          <label>Current location<input id="opsLocation" value="Hosur Road Facility"></label>
+          <label>Status<select id="opsStatus"><option>In Transit</option><option>Reached Destination Hub</option><option>Out for Delivery</option><option>Delivered</option></select></label>
+          <button class="primary-button" id="opsUpdate">Post tracking update</button>
+        </section>
+      </section>
+
+      <section class="view" id="view-notifications">
+        <header class="page-heading"><p class="eyebrow">ACTIVITY FEED</p><h1>Notifications</h1></header>
+        <div class="notification-list" id="notificationList"></div>
+      </section>
+
+      <section class="view" id="view-security">
+        <header class="page-heading"><p class="eyebrow">ZERO TRUST CONTROL PLANE</p><h1>Service-to-service security</h1></header>
+        <section class="panel table-wrap">
+          <div class="panel-heading"><div><p class="eyebrow">ZERO TRUST STREAM</p><h2>Authorization decisions</h2></div></div>
+          <table><thead><tr><th>Time</th><th>Source</th><th>Target</th><th>Action</th><th>Decision</th><th>Reason</th><th>Latency</th></tr></thead><tbody id="securityEventRows"></tbody></table>
+        </section>
+        <div id="securityMetricGrid" class="hidden"></div><div id="securityDecision" class="hidden"></div>
+      </section>
+
+      <section class="view" id="view-ai">
+        <header class="page-heading"><p class="eyebrow">AI THREAT DETECTION</p><h1>Isolation Forest predictions</h1></header>
+        <section class="panel table-wrap">
+          <div class="panel-heading"><div><p class="eyebrow">MODEL OUTPUT</p><h2>Recent behavior predictions</h2></div></div>
+          <table><thead><tr><th>Time</th><th>Source</th><th>Target</th><th>Behavior</th><th>Score</th><th>Risk</th><th>Response</th></tr></thead><tbody id="mlEventRows"></tbody></table>
+        </section>
+        <div id="mlMetricGrid" class="hidden"></div><div id="mlDecision" class="hidden"></div>
+      </section>
+
+      <section class="view" id="view-incidents">
+        <header class="page-heading"><p class="eyebrow">AUTOMATED INCIDENT RESPONSE</p><h1>Automated containment records</h1></header>
+        <section class="panel response-summary-panel">
+          <p class="eyebrow">RESPONSE GIVEN</p>
+          <div id="incidentDecision" class="response-given"></div>
+        </section>
+        <div class="dashboard-grid response-records-grid">
+          <section class="panel table-wrap"><p class="eyebrow">QUARANTINED IDENTITIES</p><table><thead><tr><th>Identity</th><th>Reason</th><th>Time</th></tr></thead><tbody id="quarantineRows"></tbody></table></section>
+          <section class="panel table-wrap"><p class="eyebrow">REVOKED TOKENS</p><table><thead><tr><th>Token</th><th>Incident</th><th>Time</th></tr></thead><tbody id="revokedRows"></tbody></table></section>
+        </div>
+        <section class="panel table-wrap incident-history-panel">
+          <div class="panel-heading"><div><p class="eyebrow">INCIDENT HISTORY</p><h2>Automatic security responses</h2></div></div>
+          <table><thead><tr><th>Incident</th><th>Identity</th><th>Threat</th><th>Risk</th><th>Response given</th><th>Time</th><th>Status</th></tr></thead><tbody id="incidentRows"></tbody></table>
+        </section>
+      </section>
+
+      <section class="view" id="view-soc">
+        <header class="page-heading"><p class="eyebrow">SECURITY OPERATIONS CENTER</p><h1>Security Operations Center</h1></header>
+        <div class="soc-compact-grid" id="socCompactGrid">
+          <button class="soc-compact-card" type="button" data-soc-card="zero-trust"><div class="soc-card-head"><i></i><h2>Zero Trust Stream</h2></div><div class="soc-card-preview" id="socZeroTrustPreview"></div></button>
+          <button class="soc-compact-card" type="button" data-soc-card="ai"><div class="soc-card-head"><i></i><h2>AI Prediction</h2></div><div class="soc-card-preview" id="socAiPreview"></div></button>
+          <button class="soc-compact-card" type="button" data-soc-card="timeline"><div class="soc-card-head"><i></i><h2>Incident Timeline</h2></div><div class="soc-card-preview" id="socTimelinePreview"></div></button>
+          <button class="soc-compact-card" type="button" data-soc-card="mitre"><div class="soc-card-head"><i></i><h2>MITRE ATT&CK & Response</h2></div><div class="soc-card-preview" id="socMitrePreview"></div></button>
+        </div>
+        <section class="soc-expanded-panel hidden" id="socExpandedPanel" aria-live="polite">
+          <div class="soc-expanded-head"><div><p class="eyebrow" id="socExpandedEyebrow">INCIDENT ANALYSIS</p><h2 id="socExpandedTitle"></h2></div><button class="text-button" id="socClosePanel" type="button">Close</button></div>
+          <div id="socExpandedContent"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-settings">
+        <header class="page-heading"><p class="eyebrow">PLATFORM SETTINGS</p><h1>Basic settings</h1></header>
+        <section class="panel settings-card basic-settings">
+          <div><strong>Signed-in role</strong><span id="settingsRole"></span></div>
+          <label class="setting-row" for="settingsTheme"><span><strong>Appearance</strong><small>Choose the dashboard theme.</small></span><select id="settingsTheme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+          <label class="setting-row" for="settingsAlerts"><span><strong>Security alerts</strong><small>Show the blinking Zero Trust alert for new incidents.</small></span><input id="settingsAlerts" type="checkbox" checked></label>
+          <label class="setting-row" for="settingsCompact"><span><strong>Compact layout</strong><small>Reduce spacing on smaller screens.</small></span><input id="settingsCompact" type="checkbox"></label>
+          <div><strong>API documentation</strong><a href="/docs" target="_blank" rel="noreferrer">Open Swagger API</a></div>
+          <button class="primary-button settings-save" id="saveSettings" type="button">Save settings</button>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
